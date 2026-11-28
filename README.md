@@ -12,13 +12,20 @@ The site is a hand-made field notebook with six coloured tabs: Hello, Journey, P
 | `api/likes.js` | Stores the like count |
 | `api/guestbook.js` | Stores guestbook notes |
 
-## Put it on Vercel
+## Deploy on Vercel
 
-1. On GitHub, create a repository (for example `amanjayswal`) and upload **everything in this folder**, keeping the `images` and `api` folders. If you already deployed the earlier village version, replace its files with these.
-2. On vercel.com choose **Add New → Project**, import the repository and press **Deploy**. There is no build step.
-3. **Turn on shared likes and the guestbook:** in the Vercel project open **Storage → Create Database → Upstash for Redis** (free plan), connect it to the project, then **Deployments → ⋯ → Redeploy**.
+Import this repository into Vercel with the project root set to `/`. The included
+`vercel.json` selects the **Other** preset: Vercel serves `index.html` and the
+files in `images/` directly, and deploys each JavaScript file in `api/` as a
+serverless function. There is no build command or dependency installation
+required.
 
-Until step 3, likes and notes stay on each visitor's own device.
+The site itself works without any environment variables. To enable shared likes
+and guestbook notes, provision an Upstash Redis database and add its REST URL and
+token to the Vercel project as `KV_REST_API_URL` and `KV_REST_API_TOKEN`
+(the `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` names are also
+supported). Redeploy after adding them. Without Redis, the APIs respond with
+`503` and the page continues to work with browser-local notes.
 
 ## If your address isn't amanjayswal.vercel.app
 
